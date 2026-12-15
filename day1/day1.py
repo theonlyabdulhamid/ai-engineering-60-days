@@ -9,13 +9,34 @@ def solution1(numbers,target):
                 return (numbers[i],numbers[j])
     return None
 
-# time complexity O(n)
+
 def solution2(numbers,target):
+    visited ={}
+
+    for i,number in enumerate(numbers):
+        neeeded = target - number
+
+        if neeeded in visited:
+            return (visited[neeeded],i)
+
+        visited[number]=i
+
+    return None
+
+
+# Given a list of numbers, determine whether any number appears more than once.
+def has_duplicates(numbers):
     for i in range(len(numbers)):
-        complement = target - numbers[i]
-        if complement in numbers:
-            return (numbers[i],complement)
+        for j in range(i+1,len(numbers)):
+            if numbers[i]==numbers[j]:
+                return True
+    return False                
 
-number,complement = solution2(numbers,target)
-
-print(f"Numbers that add up to {target} are: {number} and {complement}")
+# second solution using set
+def has_duplicates_set(numbers):
+    seen = set()
+    for number in numbers:
+        if number in seen:
+            return True
+        seen.add(number)
+    return False
